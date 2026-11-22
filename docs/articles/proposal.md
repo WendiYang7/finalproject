@@ -144,3 +144,22 @@ The public GitHub repository will contain a valid R package with the
 required dependencies declared in `DESCRIPTION`. I will build and check
 the pkgdown website so that both analysis reports are accessible through
 GitHub Pages.
+
+## Disclosure of AI assistance
+
+I used OpenAI ChatGPT (GPT-6.1 Sol) as a complementary aid in preparing
+this proposal. After I supplied the assignment requirements and dataset
+options, ChatGPT suggested pairing NHANES with the waterborne dataset
+and outlined possible research questions and analytical approaches. I
+subsequently submitted the proposal for feedback on its structure,
+wording, and methodological limitations. No data analysis was performed
+in these exchanges.
+
+### Prompts used
+
+1.  The assignment instructions beginning “For 2026, final project will
+    be individual,” including the project deliverables and deadlines.
+2.  The proposal instructions beginning “Proposals, accomplish by Nov 18
+    2026,” including the requirements and example datasets.
+3.  The complete proposal text beginning “BST260 Final Project
+    Proposal,” submitted for review.

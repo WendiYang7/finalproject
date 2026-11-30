@@ -3,6 +3,7 @@ title: "BST260 Final Project Proposal"
 author: "Wendi Yang"
 date: "2026-11-17"
 format: html
+bibliography: refs.bib
 ---
 
 **To: BST260 Teaching Team, Fall 2026**
@@ -14,6 +15,10 @@ For my final project, I propose two analyses using public health datasets encoun
 These analyses will apply tools from BST260 for data cleaning, descriptive statistics, visualization, and statistical modeling. I will present the work in two separate vignettes within the `finalproject` R package and publish the reports through a pkgdown website.
 
 ## Analysis 1: BMI and systolic blood pressure in NHANES
+
+### Background and motivation
+
+Previous studies using NHANES data have examined the relationship between BMI, obesity, and hypertension [@Ostchega2012]. Other research has investigated how blood pressure control differs across BMI categories among adults with hypertension [@Foti2022]. These findings motivate my analysis of the association between BMI and systolic blood pressure and whether this association changes after adjusting for age and sex.
 
 ### Data source and provenance
 
@@ -42,6 +47,10 @@ I will fit a simple linear regression of systolic blood pressure on BMI, followe
 This is a cross-sectional analysis, so it cannot establish temporal order or causation. Blood pressure may also be influenced by medication use, diet, physical activity, and other factors not included in the primary model. Missing data may affect the composition of the analysis sample. A future extension would use original NHANES files and appropriate survey methods to obtain population-level estimates.
 
 ## Analysis 2: Patterns in reported waterborne disease outbreaks
+
+### Background and motivation
+
+Waterborne diseases contribute substantially to illness, hospitalization, and healthcare costs in the United States [@Collier2021]. Previous research on giardiasis outbreaks has also demonstrated the value of examining outbreak patterns over time and across different transmission routes [@Adam2016]. These studies motivate my investigation of temporal patterns in reported waterborne outbreaks and differences in illness burden across available outbreak categories.
 
 ### Data source and provenance
 
@@ -86,3 +95,8 @@ I used OpenAI ChatGPT (GPT-6.1 Sol) as a complementary aid in preparing this pro
 1. The assignment instructions beginning “For 2026, final project will be individual,” including the project deliverables and deadlines.
 2. The proposal instructions beginning “Proposals, accomplish by Nov 18 2026,” including the requirements and example datasets.
 3. The complete proposal text beginning “BST260 Final Project Proposal,” submitted for review.
+
+## References
+
+::: {#refs}
+:::

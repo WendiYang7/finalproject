@@ -18,6 +18,16 @@ package and publish the reports through a pkgdown website.
 
 ## Analysis 1: BMI and systolic blood pressure in NHANES
 
+### Background and motivation
+
+Previous studies using NHANES data have examined the relationship
+between BMI, obesity, and hypertension ([Ostchega et al.
+2012](#ref-Ostchega2012)). Other research has investigated how blood
+pressure control differs across BMI categories among adults with
+hypertension ([**Foti2022?**](#ref-Foti2022)). These findings motivate
+my analysis of the association between BMI and systolic blood pressure
+and whether this association changes after adjusting for age and sex.
+
 ### Data source and provenance
 
 I will use the `NHANES` dataset from the NHANES R package, which
@@ -74,6 +84,17 @@ sample. A future extension would use original NHANES files and
 appropriate survey methods to obtain population-level estimates.
 
 ## Analysis 2: Patterns in reported waterborne disease outbreaks
+
+### Background and motivation
+
+Waterborne diseases contribute substantially to illness,
+hospitalization, and healthcare costs in the United States ([Collier et
+al. 2021](#ref-Collier2021)). Previous research on giardiasis outbreaks
+has also demonstrated the value of examining outbreak patterns over time
+and across different transmission routes
+([**Adam2016?**](#ref-Adam2016)). These studies motivate my
+investigation of temporal patterns in reported waterborne outbreaks and
+differences in illness burden across available outbreak categories.
 
 ### Data source and provenance
 
@@ -163,3 +184,15 @@ in these exchanges.
     2026,” including the requirements and example datasets.
 3.  The complete proposal text beginning “BST260 Final Project
     Proposal,” submitted for review.
+
+## References
+
+Collier, Sarah A., Li Deng, Elizabeth A. Adam, et al. 2021. “Estimate of
+Burden and Direct Healthcare Cost of Infectious Waterborne Disease in
+the United States.” *Emerging Infectious Diseases* 27 (1): 140–49.
+<https://doi.org/10.3201/eid2701.190676>.
+
+Ostchega, Yechiam, Jeffery P. Hughes, Ana Terry, Tala H. I. Fakhouri,
+and Ivey Miller. 2012. “Abdominal Obesity, Body Mass Index, and
+Hypertension in US Adults: NHANES 2007–2010.” *American Journal of
+Hypertension* 25 (12): 1271–78. <https://doi.org/10.1038/ajh.2012.120>.

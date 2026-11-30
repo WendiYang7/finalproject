@@ -18,9 +18,6 @@ These analyses will apply tools from BST260 for data cleaning, descriptive stati
 
 ### Background and motivation
 
-
-### Background and motivation
-
 Previous research using NHANES data has examined the relationship between BMI, obesity, and hypertension [@Ostchega2012]. This study motivates my analysis of the association between BMI and systolic blood pressure and whether this association changes after adjusting for age and sex.
 
 ### Data source and provenance

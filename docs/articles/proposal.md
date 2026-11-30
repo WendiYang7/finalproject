@@ -20,8 +20,6 @@ package and publish the reports through a pkgdown website.
 
 ### Background and motivation
 
-### Background and motivation
-
 Previous research using NHANES data has examined the relationship
 between BMI, obesity, and hypertension ([Ostchega et al.
 2012](#ref-Ostchega2012)). This study motivates my analysis of the

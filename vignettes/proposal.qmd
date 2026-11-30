@@ -18,7 +18,10 @@ These analyses will apply tools from BST260 for data cleaning, descriptive stati
 
 ### Background and motivation
 
-Previous studies using NHANES data have examined the relationship between BMI, obesity, and hypertension [@Ostchega2012]. Other research has investigated how blood pressure control differs across BMI categories among adults with hypertension [@Foti2022]. These findings motivate my analysis of the association between BMI and systolic blood pressure and whether this association changes after adjusting for age and sex.
+
+### Background and motivation
+
+Previous research using NHANES data has examined the relationship between BMI, obesity, and hypertension [@Ostchega2012]. This study motivates my analysis of the association between BMI and systolic blood pressure and whether this association changes after adjusting for age and sex.
 
 ### Data source and provenance
 
@@ -50,7 +53,7 @@ This is a cross-sectional analysis, so it cannot establish temporal order or cau
 
 ### Background and motivation
 
-Waterborne diseases contribute substantially to illness, hospitalization, and healthcare costs in the United States [@Collier2021]. Previous research on giardiasis outbreaks has also demonstrated the value of examining outbreak patterns over time and across different transmission routes [@Adam2016]. These studies motivate my investigation of temporal patterns in reported waterborne outbreaks and differences in illness burden across available outbreak categories.
+Waterborne diseases contribute substantially to illness, hospitalization, and healthcare costs in the United States [@Collier2021]. This study motivates my investigation of temporal patterns in reported waterborne outbreaks and differences in illness burden across available outbreak categories.
 
 ### Data source and provenance
 

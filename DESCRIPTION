@@ -10,7 +10,15 @@ Description: Contains code and narrative for the BST260 final project.
     Includes the waterborne dataset supplied with the course template.
     Provides a foundation for reproducible analysis and reporting.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests:
+    knitr,
+    testthat,
+    rmarkdown,
+    pkgdown,
+    quarto,
+    NHANES,
+    dplyr,
+    ggplot2
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8

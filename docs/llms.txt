@@ -34,9 +34,9 @@ future.
 
 ### All vignettes
 
-- [Instructions for BST260 projects,
-  2026](https://WendiYang7.github.io/finalproject/articles/instructions.md):
+- [Association Between BMI and Systolic Blood
+  Pressure](https://WendiYang7.github.io/finalproject/articles/nhanes.md):
 - [BST260 Final Project
   Proposal](https://WendiYang7.github.io/finalproject/articles/proposal.md):
-- [Stubs for BST260 projects,
-  2026](https://WendiYang7.github.io/finalproject/articles/stubs.md):
+- [Patterns in Reported Waterborne Disease
+  Outbreaks](https://WendiYang7.github.io/finalproject/articles/waterborne.md):

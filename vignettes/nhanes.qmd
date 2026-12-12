@@ -1,0 +1,233 @@
+
+---
+title: "Association Between BMI and Systolic Blood Pressure"
+author: "Wendi Yang"
+format: html
+bibliography: refs.bib
+---
+
+## 1. Introduction
+
+Body mass index (BMI) is a commonly used measure of body weight relative to height. Previous research has examined the relationship between obesity and hypertension [@Ostchega2012].
+
+This analysis investigates the association between BMI and systolic blood pressure among adults aged 20 years and older and examines whether this association changes after adjusting for age and sex.
+
+## 2. Data Source
+
+The NHANES dataset is obtained from the NHANES R package, which provides an educational adaptation of the 2009–2010 and 2011–2012 National Health and Nutrition Examination Survey cycles.
+
+The primary variables are BMI, average systolic blood pressure (BPSysAve), age, and sex.
+
+```{r}
+library(NHANES)
+library(dplyr)
+library(ggplot2)
+
+data("NHANES", package = "NHANES")
+packageVersion("NHANES")
+```
+
+## 3. Data Preparation
+
+The analysis is restricted to adults aged 20 years and older. Observations with missing values in the selected variables are excluded.
+
+```{r}
+adults <- NHANES |>
+  filter(Age >= 20) |>
+  select(ID, Age, Sex, BMI, BPSysAve)
+
+colSums(is.na(adults))
+
+analysis_data <- adults |>
+  filter(complete.cases(Age, Sex, BMI, BPSysAve))
+
+data.frame(
+  Stage = c("Original dataset",
+            "Adults aged 20 and older",
+            "Complete cases"),
+  Observations = c(nrow(NHANES),
+                   nrow(adults),
+                   nrow(analysis_data))
+)
+```
+
+## 4. Descriptive Statistics
+
+```{r}
+analysis_data |>
+  summarise(
+    n = n(),
+    mean_age = mean(Age),
+    sd_age = sd(Age),
+    median_age = median(Age),
+    iqr_age = IQR(Age),
+    mean_BMI = mean(BMI),
+    sd_BMI = sd(BMI),
+    median_BMI = median(BMI),
+    iqr_BMI = IQR(BMI),
+    mean_SBP = mean(BPSysAve),
+    sd_SBP = sd(BPSysAve),
+    median_SBP = median(BPSysAve),
+    iqr_SBP = IQR(BPSysAve)
+  )
+```
+
+```{r}
+analysis_data |>
+  count(Sex) |>
+  mutate(percentage = 100 * n / sum(n))
+```
+
+## 5. Exploratory Data Analysis
+
+### Distribution of BMI
+
+```{r}
+ggplot(analysis_data, aes(x = BMI)) +
+  geom_histogram(binwidth = 2,
+                 fill = "steelblue",
+                 color = "white") +
+  labs(title = "Distribution of BMI",
+       x = "BMI (kg/m²)",
+       y = "Count") +
+  theme_minimal()
+```
+
+### Distribution of Systolic Blood Pressure
+
+```{r}
+ggplot(analysis_data, aes(x = BPSysAve)) +
+  geom_histogram(binwidth = 5,
+                 fill = "steelblue",
+                 color = "white") +
+  labs(title = "Distribution of Systolic Blood Pressure",
+       x = "Systolic blood pressure (mmHg)",
+       y = "Count") +
+  theme_minimal()
+```
+
+### Blood Pressure by Sex
+
+```{r}
+ggplot(analysis_data, aes(x = Sex, y = BPSysAve)) +
+  geom_boxplot(fill = "lightblue") +
+  labs(title = "Systolic Blood Pressure by Sex",
+       x = "Sex",
+       y = "Systolic blood pressure (mmHg)") +
+  theme_minimal()
+```
+
+### Relationship Between BMI and Blood Pressure
+
+```{r}
+ggplot(analysis_data, aes(x = BMI, y = BPSysAve)) +
+  geom_point(alpha = 0.15) +
+  geom_smooth(method = "loess",
+              formula = y ~ x,
+              color = "steelblue") +
+  labs(title = "BMI and Systolic Blood Pressure",
+       x = "BMI (kg/m²)",
+       y = "Systolic blood pressure (mmHg)") +
+  theme_minimal()
+```
+
+## 6. Regression Analysis
+
+Two linear regression models are fitted. BMI is divided by five so that the coefficient represents the estimated difference in systolic blood pressure associated with a five-unit increase in BMI.
+
+### Unadjusted Model
+
+```{r}
+analysis_data <- analysis_data |>
+  mutate(BMI5 = BMI / 5)
+
+model1 <- lm(BPSysAve ~ BMI5,
+             data = analysis_data)
+
+summary(model1)
+```
+
+### Adjusted Model
+
+```{r}
+model2 <- lm(BPSysAve ~ BMI5 + Age + Sex,
+             data = analysis_data)
+
+summary(model2)
+```
+
+### Comparison of Models
+
+```{r}
+ci1 <- confint(model1)["BMI5", ]
+ci2 <- confint(model2)["BMI5", ]
+
+results <- data.frame(
+  Model = c("Unadjusted", "Adjusted"),
+  Estimate = c(coef(model1)["BMI5"],
+               coef(model2)["BMI5"]),
+  Lower_CI = c(ci1[1], ci2[1]),
+  Upper_CI = c(ci1[2], ci2[2])
+)
+
+knitr::kable(results, digits = 3)
+```
+
+The unadjusted model estimates a difference of
+`r round(coef(model1)["BMI5"], 2)` mmHg in systolic
+blood pressure per five-unit increase in BMI.
+
+After adjusting for age and sex, the estimated
+difference is `r round(coef(model2)["BMI5"], 2)` mmHg.
+
+Comparing these estimates helps assess how adjustment
+for demographic characteristics changes the observed
+association.
+
+## 7. Model Diagnostics
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+
+par(mfrow = c(2, 2))
+plot(model2)
+par(mfrow = c(1, 1))
+```
+
+Residual plots are used to assess linearity, constant
+variance, residual normality, and potentially influential
+observations.
+
+## 8. Limitations
+
+This analysis uses cross-sectional data and cannot
+establish a causal relationship between BMI and blood
+pressure. Other factors, including medication use,
+diet, and physical activity, may influence the observed
+association.
+
+The educational NHANES dataset contains resampled
+observations, including repeated participant IDs.
+Consequently, conventional regression confidence
+intervals should be interpreted cautiously because
+observations may not be independent.
+
+Complete-case analysis may also introduce selection
+bias. Survey weights and the original complex sampling
+design are not incorporated, so the results should not
+be interpreted as nationally representative estimates.
+
+## 9. Conclusion
+
+This analysis compares the relationship between BMI
+and systolic blood pressure before and after adjustment
+for age and sex. The findings illustrate how regression
+models can be used to investigate associations in
+public health data while accounting for potential
+confounding.
+
+## References
+
+::: {#refs}
+:::

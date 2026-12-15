@@ -1,20 +1,72 @@
-# finalproject
+# Exploring Public Health Data: NHANES and CDC
 
-Instructions and template for projects for 2026 HSPH BST260
+**Author:** Wendi Yang
 
-Your project will be a working GitHub pages site that presents your
-interpretation of features of public health datasets.
+**Course:** BST260, Harvard T.H. Chan School of Public Health, Fall 2026
 
-Please see
-[instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
-to set up the infrastructure for your project and to learn about
-available datasets
+## Project Overview
 
-Please see [project suggestion
-text](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
-for some suggestions of how you might proceed with project work on
-selected datasets. More content will be added to this page in the near
-future.
+This project uses reproducible statistical analysis and visualization to
+investigate two public health datasets.
+
+## Analysis 1: BMI and Systolic Blood Pressure
+
+This analysis examines the association between BMI and systolic blood
+pressure among adults aged 20 and older using NHANES data.
+
+### Key Findings
+
+- The analytical sample contains 6,919 observations.
+- A five-unit increase in BMI is associated with a 1.62 mmHg increase in
+  systolic blood pressure before adjustment.
+- After adjusting for age and sex, the estimated association decreases
+  to 1.37 mmHg.
+- R-squared increases from 0.016 to 0.199 after adjustment.
+
+[View the full NHANES
+analysis](https://WendiYang7.github.io/finalproject/articles/nhanes.md)
+
+## Analysis 2: Waterborne Disease Outbreaks
+
+This analysis examines temporal, geographic, and exposure-related
+patterns in CDC waterborne outbreak surveillance data.
+
+### Key Findings
+
+- 3,106 distinct waterborne records were identified from 1971 to 2023.
+- A total of 654,593 illnesses were documented.
+- The median reported outbreak size was nine illnesses.
+- Drinking water and treated recreational water were the most frequently
+  reported individual exposure categories.
+- The highest annual outbreak count occurred in 2018, with 163 reported
+  outbreaks.
+
+[View the full waterborne
+analysis](https://WendiYang7.github.io/finalproject/articles/waterborne.md)
+
+## Limitations
+
+The NHANES analysis uses educationally resampled, cross-sectional data
+without complex survey weighting. Results describe associations rather
+than causal relationships.
+
+The CDC analysis is subject to underreporting, missing illness counts,
+and changes in surveillance practices. Reported counts do not represent
+population-adjusted incidence rates.
+
+## Reproducibility
+
+Both analyses include reproducible R code, visualizations, statistical
+summaries, and interpretations.
+
+[Original project
+proposal](https://WendiYang7.github.io/finalproject/articles/proposal.md)
+
+## AI Assistance
+
+ChatGPT assisted with project planning, R code development,
+troubleshooting, interpretation, and documentation. Numerical results
+were obtained by executing R code on the datasets.
 
 # Package index
 

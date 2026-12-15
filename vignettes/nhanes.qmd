@@ -2,12 +2,18 @@
 ---
 title: "Association Between BMI and Systolic Blood Pressure"
 author: "Wendi Yang"
-format: html
+format:
+  html:
+    code-fold: true
 bibliography: refs.bib
 ---
+
 ## Abstract
 
-Waterborne disease outbreaks remain an important public health concern, and understanding their historical patterns can inform surveillance and prevention efforts. This study examines CDC outbreak surveillance data to characterize temporal, geographic, and exposure-related patterns in reported waterborne disease outbreaks. The analysis identifies 3,106 distinct waterborne records between 1971 and 2023, representing 654,593 documented illnesses. The median reported outbreak size is nine illnesses, while drinking water and treated recreational water together account for approximately 75.4% of reported records as individual exposure categories. The highest annual outbreak count occurs in 2018, with 163 reported outbreaks. These findings highlight the importance of considering both outbreak frequency and illness burden when interpreting surveillance data.
+We used NHANES data to examine how BMI relates to systolic blood
+pressure. A 5-unit higher BMI was associated with 1.62 mmHg higher
+systolic blood pressure before adjustment and 1.37 mmHg higher
+systolic blood pressure after adjusting for age and sex.
 
 ## 1. Introduction
 

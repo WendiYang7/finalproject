@@ -1,5 +1,12 @@
 # Association Between BMI and Systolic Blood Pressure
 
+## Abstract
+
+We used NHANES data to examine how BMI relates to systolic blood
+pressure. A 5-unit higher BMI was associated with 1.62 mmHg higher
+systolic blood pressure before adjustment and 1.37 mmHg higher systolic
+blood pressure after adjusting for age and sex.
+
 ## 1. Introduction
 
 Body mass index (BMI) is a commonly used measure of body weight relative
@@ -19,6 +26,8 @@ and Nutrition Examination Survey cycles.
 The primary variables are BMI, average systolic blood pressure
 (BPSysAve), age, and sex.
 
+Code
+
 ``` r
 
 library(NHANES)
@@ -36,6 +45,8 @@ library(dplyr)
 
         intersect, setdiff, setequal, union
 
+Code
+
 ``` r
 
 library(ggplot2)
@@ -51,6 +62,8 @@ packageVersion("NHANES")
 The analysis is restricted to adults aged 20 years and older.
 Observations with missing values in the selected variables are excluded.
 
+Code
+
 ``` r
 
 adults <- NHANES |>
@@ -62,6 +75,8 @@ colSums(is.na(adults))
 
           ID      Age      Sex      BMI BPSysAve
            0        0        0       63      264 
+
+Code
 
 ``` r
 
@@ -84,6 +99,8 @@ data.frame(
     3           Complete cases         6919
 
 ## 4. Descriptive Statistics
+
+Code
 
 ``` r
 
@@ -110,6 +127,8 @@ analysis_data |>
       mean_SBP   sd_SBP median_SBP iqr_SBP
     1 120.9773 17.10299        119      21
 
+Code
+
 ``` r
 
 analysis_data |>
@@ -124,6 +143,8 @@ analysis_data |>
 ## 5. Exploratory Data Analysis
 
 ### Distribution of BMI
+
+Code
 
 ``` r
 
@@ -141,6 +162,8 @@ ggplot(analysis_data, aes(x = BMI)) +
 
 ### Distribution of Systolic Blood Pressure
 
+Code
+
 ``` r
 
 ggplot(analysis_data, aes(x = BPSysAve)) +
@@ -157,6 +180,8 @@ ggplot(analysis_data, aes(x = BPSysAve)) +
 
 ### Blood Pressure by Sex
 
+Code
+
 ``` r
 
 ggplot(analysis_data, aes(x = Sex, y = BPSysAve)) +
@@ -170,6 +195,8 @@ ggplot(analysis_data, aes(x = Sex, y = BPSysAve)) +
 ![](nhanes_files/figure-html/unnamed-chunk-7-1.png)
 
 ### Relationship Between BMI and Blood Pressure
+
+Code
 
 ``` r
 
@@ -193,6 +220,8 @@ the coefficient represents the estimated difference in systolic blood
 pressure associated with a five-unit increase in BMI.
 
 ### Unadjusted Model
+
+Code
 
 ``` r
 
@@ -226,6 +255,8 @@ summary(model1)
 
 ### Adjusted Model
 
+Code
+
 ``` r
 
 model2 <- lm(BPSysAve ~ BMI5 + Age + Sex,
@@ -256,6 +287,8 @@ summary(model2)
     F-statistic: 570.9 on 3 and 6915 DF,  p-value: < 2.2e-16
 
 ### Comparison of Models
+
+Code
 
 ``` r
 
@@ -288,6 +321,8 @@ characteristics changes the observed association.
 
 ## 7. Model Diagnostics
 
+Code
+
 ``` r
 
 par(mfrow = c(2, 2))
@@ -295,6 +330,8 @@ plot(model2)
 ```
 
 ![](nhanes_files/figure-html/unnamed-chunk-12-1.png)
+
+Code
 
 ``` r
 

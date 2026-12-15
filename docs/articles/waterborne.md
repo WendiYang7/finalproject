@@ -1,5 +1,21 @@
 # Patterns in Reported Waterborne Disease Outbreaks
 
+## Abstract
+
+Waterborne disease outbreaks remain an important public health concern,
+and understanding their historical patterns can inform surveillance and
+prevention efforts. This study examines CDC outbreak surveillance data
+to characterize temporal, geographic, and exposure-related patterns in
+reported waterborne disease outbreaks. The analysis identifies 3,106
+distinct waterborne records between 1971 and 2023, representing 654,593
+documented illnesses. The median reported outbreak size is nine
+illnesses, while drinking water and treated recreational water together
+account for approximately 75.4% of reported records as individual
+exposure categories. The highest annual outbreak count occurs in 2018,
+with 163 reported outbreaks. These findings highlight the importance of
+considering both outbreak frequency and illness burden when interpreting
+surveillance data.
+
 ## 1. Introduction
 
 Waterborne diseases contribute to illness, hospitalization, and
@@ -22,6 +38,8 @@ The dataset includes multiple transmission modes, including foodborne
 and waterborne transmission. This analysis focuses exclusively on
 records classified as waterborne outbreaks.
 
+Code
+
 ``` r
 
 library(dplyr)
@@ -38,6 +56,8 @@ library(dplyr)
 
         intersect, setdiff, setequal, union
 
+Code
+
 ``` r
 
 library(ggplot2)
@@ -50,6 +70,8 @@ dim(raw_data)
 ```
 
     [1] 66713    23
+
+Code
 
 ``` r
 
@@ -79,6 +101,8 @@ Records are restricted to waterborne transmission, duplicate records are
 removed, and relevant numerical variables are converted to numeric
 formats.
 
+Code
+
 ``` r
 
 water <- raw_data |>
@@ -106,12 +130,16 @@ data.frame(
 
 ### Duplicate Records and Missing Values
 
+Code
+
 ``` r
 
 sum(duplicated(water[[":id"]]))
 ```
 
     [1] 0
+
+Code
 
 ``` r
 
@@ -130,6 +158,8 @@ Exposure categories containing multiple exposure types are retained as
 separate combined categories.
 
 ## 4. Descriptive Statistics
+
+Code
 
 ``` r
 
@@ -157,6 +187,8 @@ The cleaned dataset contains 3,106 waterborne records spanning 1971 to
 size is nine illnesses among records with available illness counts.
 
 ## 5. Annual Outbreak Trends
+
+Code
 
 ``` r
 
@@ -187,6 +219,8 @@ ggplot(annual, aes(x = year, y = outbreaks)) +
 
 ![](waterborne_files/figure-html/unnamed-chunk-5-1.png)
 
+Code
+
 ``` r
 
 ggplot(annual, aes(x = year, y = illnesses)) +
@@ -203,6 +237,8 @@ ggplot(annual, aes(x = year, y = illnesses)) +
 ![](waterborne_files/figure-html/unnamed-chunk-6-1.png)
 
 ### Years with the Most Reported Outbreaks
+
+Code
 
 ``` r
 
@@ -221,6 +257,8 @@ annual |>
 | 2007 |       114 |     13577 |              0 |
 
 ### Years with the Highest Illness Burden
+
+Code
 
 ``` r
 
@@ -249,6 +287,8 @@ Differences across years may also reflect changes in surveillance and
 reporting practices.
 
 ## 6. Water Exposure Categories
+
+Code
 
 ``` r
 
@@ -284,6 +324,8 @@ knitr::kable(exposure)
 
 ### Outbreak Frequency by Exposure
 
+Code
+
 ``` r
 
 ggplot(exposure,
@@ -302,6 +344,8 @@ ggplot(exposure,
 ![](waterborne_files/figure-html/unnamed-chunk-10-1.png)
 
 ### Illness Burden by Exposure
+
+Code
 
 ``` r
 
@@ -334,6 +378,8 @@ water exposures because exposure denominators are unavailable.
 
 ## 7. Geographic Distribution
 
+Code
+
 ``` r
 
 state_summary <- water |>
@@ -356,6 +402,8 @@ knitr::kable(state_summary)
 | Colorado     | 124 |
 | California   |  88 |
 | Michigan     |  88 |
+
+Code
 
 ``` r
 
@@ -380,6 +428,8 @@ These counts describe reported outbreaks rather than population-adjusted
 incidence rates.
 
 ## 8. Distribution of Outbreak Size
+
+Code
 
 ``` r
 
@@ -411,6 +461,8 @@ particularly large outbreaks contribute substantially to the overall
 illness burden.
 
 ## 9. Key Findings
+
+Code
 
 ``` r
 

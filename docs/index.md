@@ -45,7 +45,8 @@ patterns in CDC waterborne outbreak surveillance data.
 
 [View the full waterborne
 analysis](https://WendiYang7.github.io/finalproject/articles/waterborne.md)
-\## Data Sources
+
+## Data Sources
 
 - [NHANES dataset from the NHANES R
   package](https://cran.r-project.org/package=NHANES)

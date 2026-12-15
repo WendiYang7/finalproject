@@ -35,6 +35,7 @@ This analysis examines temporal, geographic, and exposure-related patterns in CD
 - The highest annual outbreak count occurred in 2018, with 163 reported outbreaks.
 
 [View the full waterborne analysis](articles/waterborne.html)
+
 ## Data Sources
 
 - [NHANES dataset from the NHANES R package](https://cran.r-project.org/package=NHANES)

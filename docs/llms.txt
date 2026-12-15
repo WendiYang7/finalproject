@@ -23,7 +23,9 @@ pressure among adults aged 20 and older using NHANES data.
   to 1.37 mmHg.
 - R-squared increases from 0.016 to 0.199 after adjustment.
 
-[View the full NHANES
+![Annual reported waterborne outbreaks,
+1971–2023](reference/figures/annual-waterborne-outbreaks.png)[View the
+full NHANES
 analysis](https://WendiYang7.github.io/finalproject/articles/nhanes.md)
 
 ## Analysis 2: Waterborne Disease Outbreaks
@@ -43,6 +45,12 @@ patterns in CDC waterborne outbreak surveillance data.
 
 [View the full waterborne
 analysis](https://WendiYang7.github.io/finalproject/articles/waterborne.md)
+\## Data Sources
+
+- [NHANES dataset from the NHANES R
+  package](https://cran.r-project.org/package=NHANES)
+- [CDC National Outbreak Reporting System
+  data](https://data.cdc.gov/d/5xkq-dg7x)
 
 ## Limitations
 

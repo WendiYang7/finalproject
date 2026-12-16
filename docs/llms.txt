@@ -23,9 +23,7 @@ pressure among adults aged 20 and older using NHANES data.
   to 1.37 mmHg.
 - R-squared increases from 0.016 to 0.199 after adjustment.
 
-![Annual reported waterborne outbreaks,
-1971–2023](reference/figures/annual-waterborne-outbreaks.png)[View the
-full NHANES
+[View the full NHANES
 analysis](https://WendiYang7.github.io/finalproject/articles/nhanes.md)
 
 ## Analysis 2: Waterborne Disease Outbreaks
@@ -43,7 +41,9 @@ patterns in CDC waterborne outbreak surveillance data.
 - The highest annual outbreak count occurred in 2018, with 163 reported
   outbreaks.
 
-[View the full waterborne
+![Annual reported waterborne outbreaks,
+1971–2023](reference/figures/annual-waterborne-outbreaks.png)[View the
+full waterborne
 analysis](https://WendiYang7.github.io/finalproject/articles/waterborne.md)
 
 ## Data Sources
